@@ -18,7 +18,6 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
 
   bool loading = false;
 
-  TextEditingController usernameController = TextEditingController();
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
 
@@ -86,17 +85,6 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                   spacing: 8,
                   children: [
                     AuthTextField(
-                      labelText: "username",
-                      controller: usernameController,
-                      validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return "Username can't be empty";
-                        }
-
-                        return null;
-                      },
-                    ),
-                    AuthTextField(
                       labelText: "email",
                       keyboardType: TextInputType.emailAddress,
                       controller: emailController,
@@ -137,16 +125,16 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                             loading = true;
                           });
 
-                          await supabase.auth.signUp(
-                            email: emailController.text,
-                            password: passwordController.text,
-                          );
+                          final AuthResponse authResponse = await supabase.auth
+                              .signUp(
+                                email: emailController.text,
+                                password: passwordController.text,
+                              );
 
-                          User user = supabase.auth.currentUser!;
+                          User user = authResponse.user!;
 
                           await supabase.from('profiles').insert({
                             'user_id': user.id,
-                            'username': usernameController.text,
                           });
 
                           if (context.mounted) {

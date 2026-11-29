@@ -127,13 +127,27 @@ class _SignInPageState extends State<SignInPage> {
                             loading = true;
                           });
 
-                          await supabase.auth.signInWithPassword(
-                            email: emailController.text,
-                            password: passwordController.text,
-                          );
+                          final AuthResponse authResponse = await supabase.auth
+                              .signInWithPassword(
+                                email: emailController.text,
+                                password: passwordController.text,
+                              );
+
+                          final User user = authResponse.user!;
+
+                          final Map<String, dynamic> profileSetupData =
+                              await supabase
+                                  .from('profiles')
+                                  .select('profile_setup')
+                                  .eq('user_id', user.id)
+                                  .single();
 
                           if (context.mounted) {
-                            context.go('/');
+                            context.go(
+                              profileSetupData['profile_setup']
+                                  ? '/'
+                                  : '/profile-setup',
+                            );
                           }
                         } catch (e) {
                           debugPrint(e.toString());
