@@ -129,8 +129,8 @@ class _SignInPageState extends State<SignInPage> {
 
                           final AuthResponse authResponse = await supabase.auth
                               .signInWithPassword(
-                                email: emailController.text,
-                                password: passwordController.text,
+                                email: emailController.text.trim(),
+                                password: passwordController.text.trim(),
                               );
 
                           final User user = authResponse.user!;

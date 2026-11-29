@@ -8,6 +8,7 @@ class AuthTextField extends StatefulWidget {
     this.controller,
     this.keyboardType,
     this.password = false,
+    this.prefixIcon,
     this.suffixIcon,
     this.validator,
   });
@@ -15,6 +16,7 @@ class AuthTextField extends StatefulWidget {
   final String? labelText;
   final TextEditingController? controller;
   final TextInputType? keyboardType;
+  final Widget? prefixIcon;
   final Widget? suffixIcon;
   final bool password;
   final String? Function(String? value)? validator;
@@ -37,6 +39,7 @@ class _AuthTextFieldState extends State<AuthTextField> {
       validator: widget.validator,
       decoration: InputDecoration(
         label: widget.labelText != null ? Text(widget.labelText!) : null,
+        prefixIcon: widget.prefixIcon,
         suffixIcon: Padding(
           padding: const EdgeInsetsGeometry.only(right: 4),
           child: widget.password

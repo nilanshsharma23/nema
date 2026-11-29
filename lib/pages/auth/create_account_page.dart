@@ -127,8 +127,8 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
 
                           final AuthResponse authResponse = await supabase.auth
                               .signUp(
-                                email: emailController.text,
-                                password: passwordController.text,
+                                email: emailController.text.trim(),
+                                password: passwordController.text.trim(),
                               );
 
                           User user = authResponse.user!;
